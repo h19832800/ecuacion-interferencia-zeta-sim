@@ -1,0 +1,4 @@
+=== Benchmark Sintético Semanal (2026-12-16 06:00:50) ===
+[Tendencia lineal + outliers] Q=0.2000, k=0.8000, deg=1 | Coherencia=50.00% vs Std=100.00% | 63.21 ms | C[0]=0.5947
+[Cambio de régimen (escalón)] Q=0.6600, k=0.8000, deg=1 | Coherencia=100.00% vs Std=100.00% | 44.02 ms | C[0]=0.6901
+[Tendencia cuadrática + ruido] Q=0.2000, k=0.8000, deg=2 | Coherencia=50.00% vs Std=100.00% | 49.13 ms | C[0]=0.5845
