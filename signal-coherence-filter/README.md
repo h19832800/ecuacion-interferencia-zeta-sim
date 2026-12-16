@@ -17,10 +17,10 @@ Este módulo extiende el marco de coherencia de fase e interferencia hacia el **
 
 ## 2. Formulación del Filtro con Remoción de Tendencia
 
-Dada una serie discreta $x[n]$, primero se extrae el residuo sin tendencia $r[n] = x[n] - \hat{T}_d[n]$ (donde $\hat{T}_d[n]$ es el ajuste polinómico de grado $d$). A partir de las diferencias $\Delta r[n] = r[n+1] - r[n]$ y la escala $\sigma_{\Delta} = \operatorname{std}(\Delta r) + \varepsilon$:
+Dada una serie discreta $x[n]$, primero se extrae el residuo sin tendencia $r[n] = x[n] - \hat{T}_d[n]$ (donde $\hat{T}_d[n]$ es el ajuste polinómico de grado $d$). A partir de las diferencias $\Delta r[n] = r[n+1] - r[n]$ y la escala $\sigma_{\Delta} = \mathrm{std}(\Delta r) + \varepsilon$:
 
 $$
-A_n = \frac{1}{1 + (\Delta r[n] / \sigma_{\Delta})^2}, \qquad \varphi_n = \operatorname{atan2}(\Delta r[n], \sigma_{\Delta}) - k \cdot \frac{\Delta r[n] - \operatorname{med}(\Delta r)}{\sigma_{\Delta}}
+A_n = \frac{1}{1 + (\Delta r[n] / \sigma_{\Delta})^2}, \qquad \varphi_n = \mathrm{atan2}(\Delta r[n], \sigma_{\Delta}) - k \cdot \frac{\Delta r[n] - \mathrm{med}(\Delta r)}{\sigma_{\Delta}}
 $$
 
 La coherencia de fase de la serie se evalúa mediante:
@@ -36,3 +36,34 @@ Si $C \ge Q_{\text{umbral}}$, la trayectoria se clasifica como **coherente**; si
 ```bash
 pip install numpy
 python signal_coherence_filter.py --demo
+```
+
+Para procesar un archivo CSV propio:
+
+```bash
+python signal_coherence_filter.py --csv tus_series.csv --orientation rows --detrend-degree 1
+```
+
+### Benchmark sintético de tendencia y ruido
+
+Para comparar el filtro de coherencia de fase frente a una línea base simple de desviación estándar en distintos niveles de ruido y tendencia:
+
+```bash
+python benchmark_trending_noisy.py
+```
+
+Este script evalúa escenarios con tendencia lineal o cuadrática y ruido variable, mostrando la precisión frente a la línea base de desviación estándar, el tiempo de ejecución y el umbral calibrado.
+
+## 4. Alcance y Limitaciones
+
+* Herramienta heurística de procesamiento de señales y análisis numérico en muestras finitas.
+* La calibración automática requiere etiquetas de referencia si se optimiza de forma supervisada; cuando no hay etiquetas, el modo no supervisado estima $Q_{\text{umbral}}$ mediante separación de cuantiles / Otsu sobre la distribución de coherencias.
+* No sustituye pruebas estadísticas formales de estacionariedad ni primitivas criptográficas estándar.
+
+## 5. Cita Sugerida
+
+> Reynoso Rodríguez, H. B. (2026). *Filtro de Coherencia de Fase para Series Temporales con Remoción de Tendencia y Umbral Óptimo (v1.3.0-signal-filter)*. Santiago de los Caballeros, República Dominicana. [https://zenodo.org/records/25246313](https://zenodo.org/records/25246313)
+
+## 6. Licencia
+
+Copyright (c) 2026 Héctor Bienvenido Reynoso Rodríguez. Distribuido bajo la licencia **Creative Commons Attribution 4.0 International (CC BY 4.0)** (ver [`../LICENSE`](../LICENSE)).
