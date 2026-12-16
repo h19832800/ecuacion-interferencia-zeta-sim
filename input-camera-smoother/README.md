@@ -1,6 +1,7 @@
+
 # Suavizado de Entrada, Cámara y Telemetría (`input-camera-smoother`)
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](../LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 
 * **Autor:** Héctor Bienvenido Reynoso Rodríguez
 * **Ubicación:** Santiago de los Caballeros, República Dominicana
