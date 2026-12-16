@@ -1,0 +1,28 @@
+# Suavizado de Entrada, Cámara y Telemetría (`input-camera-smoother`)
+
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](../LICENSE)
+
+* **Autor:** Héctor Bienvenido Reynoso Rodríguez
+* **Ubicación:** Santiago de los Caballeros, República Dominicana
+* **Fecha:** 16 de diciembre de 2026
+
+## 1. Resumen
+
+Este módulo adapta la lógica de coherencia de señal y detección de cambios de régimen al **suavizado en tiempo real de entradas de usuario, movimiento de cámara y telemetría continua** (C++ / WebAssembly), siguiendo la misma arquitectura modular sin dependencias pesadas del repositorio.
+
+* **Amortiguación de micro-oscilaciones y picos (*outliers*):** Filtra ruido puntual o vibraciones leves en lecturas de sensores, puntero o red sin introducir saltos bruscos.
+* **Respuesta rápida ante cambios de régimen:** Cuando el desplazamiento o la señal cambia de forma sostenida durante varios ciclos consecutivos, incrementa `regimeWeight` para responder sin retardo excesivo.
+* **Canales independientes sin asignaciones por ciclo:** Cada eje o variable (`x`, `y`, telemetría) opera en su propia instancia escalar en memoria fija.
+
+## 2. Estructura de la carpeta
+
+* **`input_camera_smoother.cpp`**: Implementación ligera en C++ con exportaciones `extern "C"` (`channel_smoother_create`, `channel_smoother_update`, `channel_smoother_get_regime`, `channel_smoother_destroy`) lista para compilar a WebAssembly.
+* **`input_telemetry_loop.js`**: Wrapper en JavaScript para gestionar canales independientes de entrada (`x`, `y`) y telemetría en tiempo real.
+* **`README.md`**: Documentación de arquitectura, parámetros y compilación.
+
+## 3. Compilación a WebAssembly (Emscripten)
+
+```bash
+emcc input_camera_smoother.cpp -O3 -s WASM=1 \
+  -s EXPORTED_FUNCTIONS='["_channel_smoother_create","_channel_smoother_update","_channel_smoother_get_regime","_channel_smoother_destroy"]' \
+  -o input_smoother.js
