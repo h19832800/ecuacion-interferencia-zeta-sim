@@ -1,4 +1,4 @@
-# Filtro de Coherencia de Fase para Series Temporales (`v1.3.0-signal-filter`)
+# Filtro de Coherencia de Fase para Series Temporales (`v3.3.0-signal-filter`)
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](../LICENSE)
 
