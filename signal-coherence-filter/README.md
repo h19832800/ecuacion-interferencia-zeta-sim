@@ -5,7 +5,7 @@
 * **Autor:** Héctor Bienvenido Reynoso Rodríguez
 * **Ubicación:** Santiago de los Caballeros, República Dominicana
 * **Fecha:** 15 de diciembre de 2026
-* **Versión:** 1.3.0-signal-filter
+* **Versión:** 3.3.0-signal-filter
 
 ## 1. Resumen
 
@@ -62,7 +62,7 @@ Este script evalúa escenarios con tendencia lineal o cuadrática y ruido variab
 
 ## 5. Cita Sugerida
 
-> Reynoso Rodríguez, H. B. (2026). *Filtro de Coherencia de Fase para Series Temporales con Remoción de Tendencia y Umbral Óptimo (v1.3.0-signal-filter)*. Santiago de los Caballeros, República Dominicana. [https://zenodo.org/records/25246313](https://zenodo.org/records/25246313)
+> Reynoso Rodríguez, H. B. (2026). *Filtro de Coherencia de Fase para Series Temporales con Remoción de Tendencia y Umbral Óptimo (v3.3.0-signal-filter)*. Santiago de los Caballeros, República Dominicana. [https://zenodo.org/records/25246313](https://zenodo.org/records/25246313)
 
 ## 6. Licencia
 
