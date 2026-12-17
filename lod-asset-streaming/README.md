@@ -27,3 +27,21 @@ Este módulo aplica la lógica de estabilidad y detección de cambios de régime
 emcc lod_asset_streaming.cpp -O3 -s WASM=1 \
   -s EXPORTED_FUNCTIONS='["_lod_controller_create","_lod_controller_update","_lod_controller_get_regime","_lod_controller_get_action","_lod_controller_destroy"]' \
   -o lod_streaming.js
+```
+
+## 4. Parámetros (`StreamingControllerConfig`)
+
+| Parámetro | Valor base | Función |
+| :--- | :---: | :--- |
+| `baseAlpha` | `0.14` | Suavizado base ante ritmo constante o ruido puntual. |
+| `regimeAlpha` | `0.55` | Respuesta rápida ante un cambio sostenido de velocidad o carga. |
+| `outlierThreshold` | `2.4` | Multiplicador de desviación para atenuar picos aislados. |
+| `regimeThreshold` | `1.35` | Umbral relativo para detectar desplazamiento sostenido. |
+| `regimeStreakRequired` | `3` | Ciclos consecutivos necesarios para confirmar cambio de régimen. |
+| `highLoadThreshold` | `1.5` | Nivel suavizado para pasar a reducción temporal de LOD. |
+
+## 5. Licencia
+
+Copyright (c) 2026 Héctor Bienvenido Reynoso Rodríguez.
+
+Distribuido bajo la **MIT License** (ver [`LICENSE`](LICENSE)).
