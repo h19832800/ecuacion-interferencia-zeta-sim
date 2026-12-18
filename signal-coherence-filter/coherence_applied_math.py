@@ -2,7 +2,10 @@
 Módulo de coherencia de fase e interferencia para matemática aplicada.
 Evalúa ensambles de trayectorias o señales bajo perturbaciones acotadas,
 calcula la coherencia C(t) y compara frente a una línea base clásica.
+
 Autor: Héctor Bienvenido Reynoso Rodríguez
+Copyright (c) 2026 Héctor Bienvenido Reynoso Rodríguez
+Licencia: MIT License (ver ../LICENSE)
 """
 
 from __future__ import annotations
@@ -45,7 +48,10 @@ def phase_coherence(
 
     # Amplitud acotada en (0, 1] según cercanía a variación moderada
     branch_energy = np.mean(1.0 / (1.0 + (deltas / scale) ** 2), axis=1)
-    branch_phase = np.mean(np.arctan2(np.mean(deltas, axis=1), scale) - phase_penalty * np.mean(normalized_dev, axis=1))
+    branch_phase = np.mean(
+        np.arctan2(np.mean(deltas, axis=1), scale)
+        - phase_penalty * np.mean(normalized_dev, axis=1)
+    )
 
     gate = (branch_energy >= q_threshold).astype(float)
     active_count = int(np.sum(gate > 0))
@@ -59,7 +65,9 @@ def phase_coherence(
             total_branches=arr.shape[0],
         )
 
-    phasor = gate * branch_energy * np.exp(1j * (branch_phase + np.mean(normalized_dev, axis=1)))
+    phasor = gate * branch_energy * np.exp(
+        1j * (branch_phase + np.mean(normalized_dev, axis=1))
+    )
     c_val = float(np.clip(np.abs(np.mean(phasor)), 0.0, 1.0))
 
     return CoherenceReport(
