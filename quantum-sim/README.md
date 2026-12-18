@@ -1,19 +1,19 @@
 # Modelo Heurístico de Interferencia Espectral y Coherencia de Fase (Prototipo Cuántico-Conceptual)
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
 
 * **Autor:** Héctor Bienvenido Reynoso Rodríguez
 * **Ubicación:** Santiago de los Caballeros, República Dominicana
 * **Fecha:** 15 de diciembre de 2026
-* **Versión:** 1.1.0-quantum-sim
+* **Versión:** `1.1.0-quantum-sim`
 
-## 1. Resumen (Abstract)
+## 1. Resumen
 
-Esta versión (`v1.1.0-quantum-sim`) adapta el marco heurístico de interferencia espectral y exploración de trayectorias perturbadas alrededor de la línea crítica $\operatorname{Re}(s) = \frac{1}{2}$ hacia un entorno experimental de **simulación cuántica-conceptual y coherencia de fase**, desvinculado por completo de aplicaciones financieras o de trading. El modelo estudia cómo la superposición de ramas perturbadas, el acoplamiento de fase y un filtro de umbral ($\Theta$) permiten aislar estados coherentes frente a ruido de fase o decoherencia simulada.
+Esta versión (`v1.1.0-quantum-sim`) adapta el marco heurístico de interferencia espectral y exploración de trayectorias perturbadas alrededor de la línea crítica $\mathrm{Re}(s) = \frac{1}{2}$ hacia un entorno experimental de *simulación cuántica-conceptual y coherencia de fase*, desvinculado por completo de aplicaciones financieras o de trading. El modelo estudia cómo la superposición de ramas perturbadas, el acoplamiento de fase y un filtro de umbral ($\Theta$) permiten aislar estados coherentes frente a ruido de fase o decoherencia simulada.
 
 ## 2. Planteamiento Conceptual
 
-El sistema opera bajo la lógica: **múltiples trayectorias perturbadas + acoplamiento de fase + post-selección por umbral = estado emergente coherente**:
+El sistema opera bajo la lógica: *múltiples trayectorias perturbadas + acoplamiento de fase + post-selección por umbral = estado emergente coherente*:
 
 1. **Ramas perturbadas ($R_{\text{inv}, i}$):** Se relaja la alineación estricta mediante desviaciones acotadas $\delta_i \in [-\epsilon, \epsilon]$ ($\epsilon > 0$), evaluando cómo responde la fase relativa ante perturbaciones controladas.
 2. **Núcleo de ponderación y fase ($\hat{T}, \varphi_i$):** Cada rama recibe una ganancia acotada $A_i \in (0, 1]$ y una fase efectiva $\varphi_i = \theta_i + k \cdot \delta_i$, donde $k > 0$ penaliza la dispersión.
@@ -23,17 +23,13 @@ El sistema opera bajo la lógica: **múltiples trayectorias perturbadas + acopla
 
 Para un conjunto de $N$ ramas indexadas por $i = 1, \dots, N$ y un umbral de coherencia $Q_{\text{umbral}} \in (0, 1)$, la resonancia coherente se expresa como:
 
-$$
-\Psi_{\text{res}}(t) = \lim_{N \to \infty} \frac{1}{N} \sum_{i=1}^{N} \Theta\!\left(A_i(t) - Q_{\text{umbral}}\right) \cdot A_i(t) \cdot e^{i\varphi_i(t)}
-$$
+$$\Psi_{\text{res}}(t) = \lim_{N \to \infty} \frac{1}{N} \sum_{i=1}^{N} \Theta\left(A_i(t) - Q_{\text{umbral}}\right) \cdot A_i(t) \cdot e^{i\varphi_i(t)}$$
 
 En su forma discreta computable para $N$ ramas finitas:
 
-$$
-\Psi_{\text{final}}(t) = \frac{1}{N} \sum_{i=1}^{N} \Theta\!\left(A_i(t) - Q_{\text{umbral}}\right) \cdot A_i(t) \cdot e^{i(\theta_i(t) + k\delta_i)}
-$$
+$$\Psi_{\text{final}}(t) = \frac{1}{N} \sum_{i=1}^{N} \Theta\left(A_i(t) - Q_{\text{umbral}}\right) \cdot A_i(t) \cdot e^{i(\theta_i(t) + k\delta_i)}$$
 
-La magnitud $C(t) = \left|\Psi_{\text{final}}(t)\right|$ mide el grado de coherencia resultante tras el filtrado. En la implementación cuántica de prueba (`quantum_coherence_sim.py`), esta relación se traduce en un interferómetro de fase ($H \rightarrow R_z(\varphi) \rightarrow H$) ejecutado sobre simulador cuántico (`Qiskit Aer`) o mediante muestreo Monte Carlo en `NumPy`.
+La magnitud $C(t) = |\Psi_{\text{final}}(t)|$ mide el grado de coherencia resultante tras el filtrado. En la implementación cuántica de prueba (`quantum_coherence_sim.py`), esta relación se traduce en un interferómetro de fase ($H \to R_z(\varphi) \to H$) ejecutado sobre simulador cuántico (Qiskit Aer) o mediante muestreo Monte Carlo en NumPy.
 
 ## 4. Alcance y Limitaciones
 
